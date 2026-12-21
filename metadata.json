@@ -1,0 +1,6 @@
+{
+  "name": "Joy Signature",
+  "description": "Mobile-first portfolio and booking website mockup for Joy Signature (@joy_signature1), a Lagos-based nail artist, manicurist, pedicurist, and eyelash expert.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
