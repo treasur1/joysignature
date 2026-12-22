@@ -1,24 +1,18 @@
 import {useCallback, useState} from 'react';
-import {AboutSection} from './components/AboutSection';
-import {BookingContactSection} from './components/BookingContactSection';
-import {Footer} from './components/Footer';
-import {Header} from './components/Header';
-import {HeroSection} from './components/HeroSection';
-import {LightboxModal} from './components/LightboxModal';
-import {PortfolioSection} from './components/PortfolioSection';
-import {ServicesSection} from './components/ServicesSection';
-import type {HighlightFilter, PortfolioItem, ServiceId} from './data/studio';
-
-interface LightboxState {
-  items: PortfolioItem[];
-  index: number;
-}
+import {AboutSection} from './components/AboutSection.jsx';
+import {BookingContactSection} from './components/BookingContactSection.jsx';
+import {Footer} from './components/Footer.jsx';
+import {Header} from './components/Header.jsx';
+import {HeroSection} from './components/HeroSection.jsx';
+import {LightboxModal} from './components/LightboxModal.jsx';
+import {PortfolioSection} from './components/PortfolioSection.jsx';
+import {ServicesSection} from './components/ServicesSection.jsx';
 
 export default function App() {
-  const [activeFilter, setActiveFilter] = useState<HighlightFilter>('All');
-  const [selectedServiceId, setSelectedServiceId] = useState<ServiceId>('nail-art');
+  const [activeFilter, setActiveFilter] = useState('All');
+  const [selectedServiceId, setSelectedServiceId] = useState('nail-art');
   const [referenceLook, setReferenceLook] = useState('');
-  const [lightbox, setLightbox] = useState<LightboxState | null>(null);
+  const [lightbox, setLightbox] = useState(null);
 
   const scrollToBooking = useCallback(() => {
     const target = document.getElementById('book');
@@ -28,7 +22,7 @@ export default function App() {
   }, []);
 
   const handleSelectService = useCallback(
-    (serviceId: ServiceId) => {
+    (serviceId) => {
       setSelectedServiceId(serviceId);
       setReferenceLook('');
       scrollToBooking();
@@ -36,13 +30,13 @@ export default function App() {
     [scrollToBooking]
   );
 
-  const handleOpenLightbox = useCallback((item: PortfolioItem, items: PortfolioItem[]) => {
+  const handleOpenLightbox = useCallback((item, items) => {
     const index = items.findIndex((entry) => entry.id === item.id);
     setLightbox({items, index: index >= 0 ? index : 0});
   }, []);
 
   const handleBookLook = useCallback(
-    (item: PortfolioItem) => {
+    (item) => {
       setSelectedServiceId(item.serviceId);
       setReferenceLook(item.title);
       setLightbox(null);

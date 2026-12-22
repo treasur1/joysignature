@@ -1,4 +1,4 @@
-import {type FormEvent, useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 import {
   CheckCircle2,
   Instagram,
@@ -7,31 +7,11 @@ import {
   Phone,
   X,
 } from 'lucide-react';
-import {SERVICES, STUDIO_CONTACT, type ServiceId} from '../data/studio';
-
-export type LocationOption = 'Studio' | 'Home Service';
-
-export interface SavedBookingRequest {
-  name: string;
-  phone: string;
-  serviceTitle: string;
-  preferredDate: string;
-  preferredTime: string;
-  locationType: LocationOption;
-  referenceLook?: string;
-  submittedAt: string;
-}
+import {SERVICES, STUDIO_CONTACT} from '../data/studio.js';
 
 const STORAGE_KEY = 'joy_signature_last_booking_v1';
 
-interface BookingContactSectionProps {
-  selectedServiceId: ServiceId;
-  onServiceChange: (serviceId: ServiceId) => void;
-  referenceLook: string;
-  onClearReferenceLook: () => void;
-}
-
-function buildWhatsAppUrl(booking: SavedBookingRequest): string {
+function buildWhatsAppUrl(booking) {
   const lines = [
     `Hello ${STUDIO_CONTACT.brandName}, I would like to book an appointment:`,
     `• Name: ${booking.name}`,
@@ -53,21 +33,20 @@ export function BookingContactSection({
   onServiceChange,
   referenceLook,
   onClearReferenceLook,
-}: BookingContactSectionProps) {
+}) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [preferredDate, setPreferredDate] = useState('');
   const [preferredTime, setPreferredTime] = useState('11:00');
-  const [locationType, setLocationType] = useState<LocationOption>('Studio');
+  const [locationType, setLocationType] = useState('Studio');
   const [errorMessage, setErrorMessage] = useState('');
-  const [confirmedBooking, setConfirmedBooking] =
-    useState<SavedBookingRequest | null>(null);
+  const [confirmedBooking, setConfirmedBooking] = useState(null);
 
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        const parsed = JSON.parse(saved) as SavedBookingRequest;
+        const parsed = JSON.parse(saved);
         if (parsed && parsed.name && parsed.serviceTitle) {
           setConfirmedBooking(parsed);
         }
@@ -77,7 +56,7 @@ export function BookingContactSection({
     }
   }, []);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event) => {
     event.preventDefault();
 
     const trimmedName = name.trim();
@@ -99,7 +78,7 @@ export function BookingContactSection({
     const serviceObj =
       SERVICES.find((item) => item.id === selectedServiceId) ?? SERVICES[0];
 
-    const record: SavedBookingRequest = {
+    const record = {
       name: trimmedName,
       phone: trimmedPhone,
       serviceTitle: serviceObj.title,
@@ -399,7 +378,7 @@ export function BookingContactSection({
                       id="booking-service"
                       name="service"
                       value={selectedServiceId}
-                      onChange={(event) => onServiceChange(event.target.value as ServiceId)}
+                      onChange={(event) => onServiceChange(event.target.value)}
                       className="min-h-[46px] w-full rounded-lg border border-[#dcd2d6] bg-white px-3.5 text-sm text-[#1c191a] focus:border-[#bf3667] focus:outline-none"
                     >
                       {SERVICES.map((service) => (
@@ -458,7 +437,7 @@ export function BookingContactSection({
                       Appointment location
                     </legend>
                     <div className="grid grid-cols-2 gap-2.5">
-                      {(['Studio', 'Home Service'] as const).map((option) => {
+                      {['Studio', 'Home Service'].map((option) => {
                         const isSelected = locationType === option;
                         return (
                           <button

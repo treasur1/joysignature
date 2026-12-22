@@ -1,10 +1,6 @@
-import {STUDIO_CONTACT} from '../data/studio';
+import {STUDIO_CONTACT} from '../data/studio.js';
 
-interface HeaderProps {
-  onBookClick: () => void;
-}
-
-export function Header({onBookClick}: HeaderProps) {
+export function Header({onBookClick}) {
   return (
     <header className="sticky top-0 z-40 border-b border-[#e8e0e3]/90 bg-[#faf8f7]/92 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 md:h-16 lg:px-8">

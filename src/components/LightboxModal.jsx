@@ -1,15 +1,6 @@
 import {useEffect} from 'react';
 import {ChevronLeft, ChevronRight, X} from 'lucide-react';
-import type {PortfolioItem} from '../data/studio';
-import {OptimizedImage} from './OptimizedImage';
-
-interface LightboxModalProps {
-  items: PortfolioItem[];
-  currentIndex: number;
-  onClose: () => void;
-  onNavigate: (nextIndex: number) => void;
-  onBookLook: (item: PortfolioItem) => void;
-}
+import {OptimizedImage} from './OptimizedImage.jsx';
 
 export function LightboxModal({
   items,
@@ -17,7 +8,7 @@ export function LightboxModal({
   onClose,
   onNavigate,
   onBookLook,
-}: LightboxModalProps) {
+}) {
   const item = items[currentIndex];
   const hasMultiple = items.length > 1;
 
@@ -25,7 +16,7 @@ export function LightboxModal({
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    const handleKeyDown = (event: KeyboardEvent) => {
+    const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         onClose();
       } else if (event.key === 'ArrowRight' && hasMultiple) {

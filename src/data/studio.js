@@ -1,33 +1,3 @@
-export type HighlightFilter =
-  | 'All'
-  | 'Good Nails Only'
-  | 'Pink Lovers'
-  | 'Lashes Lovers';
-
-export type ServiceId = 'nail-art' | 'mani-pedi' | 'eyelashes';
-
-export interface StudioService {
-  id: ServiceId;
-  number: string;
-  title: string;
-  pricePlaceholder: string;
-  summary: string;
-  highlights: string[];
-  note?: string;
-}
-
-export interface PortfolioItem {
-  id: string;
-  title: string;
-  category: Exclude<HighlightFilter, 'All'>;
-  serviceId: ServiceId;
-  webpSrc: string;
-  jpgSrc: string;
-  alt: string;
-  caption: string;
-  finishDetail: string;
-}
-
 export const STUDIO_CONTACT = {
   brandName: 'Joy Signature',
   instagramHandle: '@joy_signature1',
@@ -40,14 +10,14 @@ export const STUDIO_CONTACT = {
   hoursPlaceholder: 'Tue – Sun · 9:00 AM – 7:00 PM (By appointment)',
 };
 
-export const HIGHLIGHT_FILTERS: HighlightFilter[] = [
+export const HIGHLIGHT_FILTERS = [
   'All',
   'Good Nails Only',
   'Pink Lovers',
   'Lashes Lovers',
 ];
 
-export const SERVICES: StudioService[] = [
+export const SERVICES = [
   {
     id: 'nail-art',
     number: '01',
@@ -85,7 +55,7 @@ export const HERO_MEDIA = {
   label: 'Signature Lavender Stiletto Set',
 };
 
-export const PORTFOLIO_ITEMS: PortfolioItem[] = [
+export const PORTFOLIO_ITEMS = [
   {
     id: 'lavender-stiletto',
     title: 'Lavender Pearl Stiletto',

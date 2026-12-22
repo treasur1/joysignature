@@ -1,15 +1,6 @@
 import {useState} from 'react';
 import {Sparkles} from 'lucide-react';
 
-interface OptimizedImageProps {
-  webpSrc: string;
-  jpgSrc: string;
-  alt: string;
-  className?: string;
-  fallbackLabel?: string;
-  eager?: boolean;
-}
-
 export function OptimizedImage({
   webpSrc,
   jpgSrc,
@@ -17,7 +8,7 @@ export function OptimizedImage({
   className = 'w-full h-full object-cover',
   fallbackLabel,
   eager = false,
-}: OptimizedImageProps) {
+}) {
   const [hasError, setHasError] = useState(false);
 
   if (hasError) {

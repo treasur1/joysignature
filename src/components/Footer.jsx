@@ -1,4 +1,4 @@
-import {STUDIO_CONTACT} from '../data/studio';
+import {STUDIO_CONTACT} from '../data/studio.js';
 
 export function Footer() {
   const year = new Date().getFullYear();

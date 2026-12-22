@@ -4,25 +4,15 @@ import {
   LASH_GUIDE_PLACEHOLDERS,
   PORTFOLIO_ITEMS,
   STUDIO_CONTACT,
-  type HighlightFilter,
-  type PortfolioItem,
-  type ServiceId,
-} from '../data/studio';
-import {OptimizedImage} from './OptimizedImage';
-
-interface PortfolioSectionProps {
-  activeFilter: HighlightFilter;
-  onFilterChange: (filter: HighlightFilter) => void;
-  onOpenLightbox: (item: PortfolioItem, items: PortfolioItem[]) => void;
-  onSelectService: (serviceId: ServiceId) => void;
-}
+} from '../data/studio.js';
+import {OptimizedImage} from './OptimizedImage.jsx';
 
 export function PortfolioSection({
   activeFilter,
   onFilterChange,
   onOpenLightbox,
   onSelectService,
-}: PortfolioSectionProps) {
+}) {
   const filteredItems =
     activeFilter === 'All'
       ? PORTFOLIO_ITEMS

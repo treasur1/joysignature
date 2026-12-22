@@ -1,12 +1,8 @@
 import {ArrowDownRight} from 'lucide-react';
-import {HERO_MEDIA, STUDIO_CONTACT, TRUST_ITEMS} from '../data/studio';
-import {OptimizedImage} from './OptimizedImage';
+import {HERO_MEDIA, STUDIO_CONTACT, TRUST_ITEMS} from '../data/studio.js';
+import {OptimizedImage} from './OptimizedImage.jsx';
 
-interface HeroSectionProps {
-  onBookClick: () => void;
-}
-
-export function HeroSection({onBookClick}: HeroSectionProps) {
+export function HeroSection({onBookClick}) {
   return (
     <section id="top" className="border-b border-[#e8e0e3] bg-[#faf8f7]">
       <div className="mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6 sm:pb-14 sm:pt-12 lg:px-8 lg:pb-16 lg:pt-16">

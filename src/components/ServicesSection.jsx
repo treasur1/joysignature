@@ -1,11 +1,7 @@
 import {ArrowUpRight} from 'lucide-react';
-import {SERVICES, type ServiceId} from '../data/studio';
+import {SERVICES} from '../data/studio.js';
 
-interface ServicesSectionProps {
-  onSelectService: (serviceId: ServiceId) => void;
-}
-
-export function ServicesSection({onSelectService}: ServicesSectionProps) {
+export function ServicesSection({onSelectService}) {
   return (
     <section id="services" className="scroll-mt-16 bg-[#faf8f7] py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
