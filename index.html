@@ -21,10 +21,645 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js" defer></script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <!-- 1. Sticky Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-wordmark">Joy Signature</a>
+
+        <nav aria-label="Primary navigation" class="desktop-nav">
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#portfolio" class="nav-link">Portfolio</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <button type="button" class="btn btn-primary btn-header" data-scroll-book>
+          Book Now
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 2. Hero Section -->
+      <section id="top" class="hero-section">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <p class="eyebrow">
+                <span>Lagos, Nigeria</span>
+                <span aria-hidden="true" class="sep">·</span>
+                <span>@joy_signature1</span>
+              </p>
+
+              <h1 class="hero-title">Lagos Nail Artist and Lash Expert</h1>
+
+              <p class="hero-subtitle">
+                Professional manicures, pedicures, custom nail art, and eyelash
+                extensions. Studio and travel appointments available.
+              </p>
+
+              <div class="hero-actions">
+                <button type="button" class="btn btn-primary btn-lg" data-scroll-book>
+                  Book Appointment
+                </button>
+                <a href="#portfolio" class="btn btn-secondary btn-lg">
+                  <span>View Portfolio</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 7l10 10M17 7v10H7" />
+                  </svg>
+                </a>
+              </div>
+
+              <p class="hero-note">
+                Accepting studio bookings in Lagos and mobile home-service visits by appointment.
+              </p>
+            </div>
+
+            <div class="hero-media">
+              <figure class="hero-frame" data-image-fallback="Signature Lavender Stiletto Set">
+                <picture>
+                  <source
+                    srcset="./assets/images/hero_lavender_stiletto_1797837039309.webp"
+                    type="image/webp"
+                  />
+                  <img
+                    src="./assets/images/hero_lavender_stiletto_1797837039309.jpg"
+                    alt="Close-up of glossy iridescent lavender stiletto nail extensions by Joy Signature"
+                    loading="eager"
+                    decoding="async"
+                    fetchpriority="high"
+                    referrerpolicy="no-referrer"
+                    class="hero-img"
+                  />
+                </picture>
+                <figcaption class="hero-caption">
+                  Signature Lavender Stiletto Set
+                  <span aria-hidden="true" class="caption-sep">·</span>
+                  <span>Acrylic &amp; Pearl Finish</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="trust-strip" aria-label="Studio highlights">
+            <div class="trust-item">
+              <p class="trust-value tabular-nums">2,050+</p>
+              <p class="trust-label">Instagram community</p>
+            </div>
+            <div class="trust-item">
+              <p class="trust-value">Lagos</p>
+              <p class="trust-label">Studio appointments</p>
+            </div>
+            <div class="trust-item">
+              <p class="trust-value">Home Visits</p>
+              <p class="trust-label">Travel bookings available</p>
+            </div>
+            <div class="trust-item">
+              <p class="trust-value">Nails &amp; Lashes</p>
+              <p class="trust-label">Hands, feet &amp; eye styling</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Services Grid (3 Cards) -->
+      <section id="services" class="section section-canvas">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Signature Services</p>
+              <h2 class="section-title">Thoughtful craft for nails and lashes</h2>
+            </div>
+            <p class="section-aside">
+              Final rates depend on length, design detail, and studio vs. travel location.
+            </p>
+          </div>
+
+          <div class="services-grid">
+            <article class="service-card">
+              <div>
+                <div class="service-card-top">
+                  <span class="service-num tabular-nums">01.</span>
+                  <span class="service-price tabular-nums">Starting from ₦XX,XXX</span>
+                </div>
+                <h3 class="service-title">Nail Art and Extensions</h3>
+                <p class="service-summary">
+                  Custom sculpted acrylics, builder gel, glossy French tips, chrome
+                  finishes, and hand-detailed nail art tailored to your preferred shape
+                  and length.
+                </p>
+                <ul class="service-list">
+                  <li>Custom nail art</li>
+                  <li>Acrylics &amp; gel extensions</li>
+                  <li>Classic &amp; coloured French tips</li>
+                </ul>
+              </div>
+              <button
+                type="button"
+                class="service-book-btn"
+                data-book-service="nail-art"
+              >
+                <span>Book This</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10" />
+                </svg>
+              </button>
+            </article>
+
+            <article class="service-card">
+              <div>
+                <div class="service-card-top">
+                  <span class="service-num tabular-nums">02.</span>
+                  <span class="service-price tabular-nums">Starting from ₦XX,XXX</span>
+                </div>
+                <h3 class="service-title">Manicure and Pedicure</h3>
+                <p class="service-summary">
+                  Thorough cuticle care, nail shaping, gentle exfoliation, and
+                  long-lasting polish or sheer gloss grooming for clean, healthy hands
+                  and feet.
+                </p>
+                <ul class="service-list">
+                  <li>Cuticle care &amp; shaping</li>
+                  <li>Gel or regular polish</li>
+                  <li>Clean spa grooming</li>
+                </ul>
+              </div>
+              <button
+                type="button"
+                class="service-book-btn"
+                data-book-service="mani-pedi"
+              >
+                <span>Book This</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10" />
+                </svg>
+              </button>
+            </article>
+
+            <article class="service-card">
+              <div>
+                <div class="service-card-top">
+                  <span class="service-num tabular-nums">03.</span>
+                  <span class="service-price tabular-nums">Starting from ₦XX,XXX</span>
+                </div>
+                <h3 class="service-title">Eyelash Extensions</h3>
+                <p class="service-summary">
+                  Soft, lightweight lash sets customized to flatter your eye shape.
+                  Classic, hybrid, or volume menu options will be finalized with
+                  confirmed pricing.
+                </p>
+                <ul class="service-list">
+                  <li>Classic sets</li>
+                  <li>Hybrid wispy sets</li>
+                  <li>Full volume sets</li>
+                </ul>
+                <p class="service-note">
+                  Placeholder details — confirm exact lash styles &amp; pricing before launch.
+                </p>
+              </div>
+              <button
+                type="button"
+                class="service-book-btn"
+                data-book-service="eyelashes"
+              >
+                <span>Book This</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10" />
+                </svg>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Filterable Portfolio Gallery -->
+      <section id="portfolio" class="section section-white section-bordered">
+        <div class="container">
+          <div class="portfolio-head">
+            <div>
+              <p class="eyebrow">
+                <span>Instagram Highlights</span>
+                <span aria-hidden="true" class="sep">·</span>
+                <span>@joy_signature1</span>
+              </p>
+              <h2 class="section-title">Selected sets &amp; lash work</h2>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="Filter portfolio by Instagram highlight"
+              class="filter-tabs"
+              id="filterTabs"
+            >
+              <button type="button" role="tab" aria-selected="true" class="filter-tab is-active" data-filter="All">
+                All
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="filter-tab" data-filter="Good Nails Only">
+                Good Nails Only
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="filter-tab" data-filter="Pink Lovers">
+                Pink Lovers
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="filter-tab" data-filter="Lashes Lovers">
+                Lashes Lovers
+              </button>
+            </div>
+          </div>
+
+          <div id="portfolioGrid" class="portfolio-grid" aria-live="polite">
+            <!-- Rendered by script.js -->
+          </div>
+
+          <div class="portfolio-footer">
+            <p>Want to browse more recent sets and reels?</p>
+            <a
+              href="https://www.instagram.com/joy_signature1/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-link"
+            >
+              <span>See all highlights on @joy_signature1</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17L17 7M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. About and Trust Bar -->
+      <section id="about" class="section section-canvas">
+        <div class="container">
+          <div class="about-grid">
+            <div>
+              <p class="eyebrow">About Joy Signature</p>
+              <h2 class="section-title">
+                Calm, detail-focused beauty care across Lagos
+              </h2>
+            </div>
+
+            <div>
+              <p class="about-copy">
+                Based in Lagos, Joy Signature is trusted by a growing community of
+                <strong>2,050+ Instagram followers</strong> for clean prep, durable nail
+                extensions, restorative manicures and pedicures, and flattering eyelash
+                styling. Every set is tailored to your natural nail health and personal
+                style — whether you visit our Lagos studio or book a travel appointment
+                right to your home or event venue.
+              </p>
+
+              <div class="about-metrics">
+                <div>
+                  <p class="about-metric-value tabular-nums">2,050+</p>
+                  <p class="about-metric-label">Community on @joy_signature1</p>
+                </div>
+                <div>
+                  <p class="about-metric-value">Studio Visits</p>
+                  <p class="about-metric-label">Calm Lagos setup by appointment</p>
+                </div>
+                <div>
+                  <p class="about-metric-value">Travel Ready</p>
+                  <p class="about-metric-label">Home service &amp; event bookings</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Booking Form & Contact Section -->
+      <section id="book" class="section section-white section-top-border">
+        <div class="container">
+          <div class="booking-grid">
+            <div id="contact" class="contact-column">
+              <p class="eyebrow">Bookings &amp; Contact</p>
+              <h2 class="section-title">Reserve your slot in Lagos</h2>
+              <p class="contact-intro">
+                Submit the quick request form to preview your appointment details, or
+                reach out directly via Instagram, WhatsApp, or phone call.
+              </p>
+
+              <div class="contact-list">
+                <a
+                  href="https://www.instagram.com/joy_signature1/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-row"
+                >
+                  <span class="contact-row-main">
+                    <span class="contact-icon-wrap" aria-hidden="true">
+                      <svg class="icon" viewBox="0 0 24 24">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                      </svg>
+                    </span>
+                    <span>
+                      <span class="contact-meta">Instagram</span>
+                      <span class="contact-value">@joy_signature1</span>
+                    </span>
+                  </span>
+                  <span class="contact-action">Follow</span>
+                </a>
+
+                <a
+                  id="directWhatsAppLink"
+                  href="https://wa.me/2348000000000?text=Hello%20Joy%20Signature%2C%20I%20found%20you%20on%20Instagram%20(%40joy_signature1)%20and%20would%20like%20to%20ask%20about%20booking%20an%20appointment."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-row"
+                >
+                  <span class="contact-row-main">
+                    <span class="contact-icon-wrap" aria-hidden="true">
+                      <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                      </svg>
+                    </span>
+                    <span>
+                      <span class="contact-meta">WhatsApp (Placeholder)</span>
+                      <span class="contact-value tabular-nums">+234 800 000 0000</span>
+                    </span>
+                  </span>
+                  <span class="contact-action">Chat</span>
+                </a>
+
+                <a href="tel:+2348000000000" class="contact-row">
+                  <span class="contact-row-main">
+                    <span class="contact-icon-wrap" aria-hidden="true">
+                      <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                      </svg>
+                    </span>
+                    <span>
+                      <span class="contact-meta">Phone Call (Placeholder)</span>
+                      <span class="contact-value tabular-nums">+234 800 000 0000</span>
+                    </span>
+                  </span>
+                  <span class="contact-action">Call</span>
+                </a>
+
+                <div class="contact-address">
+                  <span class="contact-icon-wrap contact-icon-muted" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </span>
+                  <div>
+                    <p class="contact-value">Lagos, Nigeria</p>
+                    <p class="contact-meta-text">
+                      Lagos Studio · Exact address shared upon booking confirmation
+                    </p>
+                    <p class="contact-meta-sub">
+                      Tue – Sun · 9:00 AM – 7:00 PM (By appointment)
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-column">
+              <div class="booking-card">
+                <form id="bookingForm" class="booking-form" novalidate>
+                  <div>
+                    <h3 class="form-title">Request an appointment</h3>
+                    <p class="form-caption">
+                      No online payment required to submit this booking inquiry.
+                    </p>
+                  </div>
+
+                  <div id="referenceBanner" class="reference-banner" hidden>
+                    <span>
+                      Style reference: <strong id="referenceLabel"></strong>
+                    </span>
+                    <button
+                      type="button"
+                      id="clearReferenceBtn"
+                      class="reference-clear"
+                      aria-label="Remove style reference"
+                    >
+                      <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M18 6L6 18M6 6l12 12" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div class="form-row-2">
+                    <div class="field">
+                      <label for="bookingName">Name</label>
+                      <input
+                        id="bookingName"
+                        name="name"
+                        type="text"
+                        autocomplete="name"
+                        required
+                        placeholder="Your full name"
+                      />
+                    </div>
+                    <div class="field">
+                      <label for="bookingPhone">Phone or WhatsApp number</label>
+                      <input
+                        id="bookingPhone"
+                        name="phone"
+                        type="tel"
+                        autocomplete="tel"
+                        required
+                        placeholder="080 0000 0000"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="bookingService">Service</label>
+                    <select id="bookingService" name="service">
+                      <option value="nail-art">Nail Art and Extensions (Starting from ₦XX,XXX)</option>
+                      <option value="mani-pedi">Manicure and Pedicure (Starting from ₦XX,XXX)</option>
+                      <option value="eyelashes">Eyelash Extensions (Starting from ₦XX,XXX)</option>
+                    </select>
+                  </div>
+
+                  <div class="form-row-2">
+                    <div class="field">
+                      <label for="bookingDate">Preferred date</label>
+                      <input id="bookingDate" name="date" type="date" required />
+                    </div>
+                    <div class="field">
+                      <label for="bookingTime">Preferred time</label>
+                      <select id="bookingTime" name="time">
+                        <option value="09:00">9:00 AM</option>
+                        <option value="11:00" selected>11:00 AM</option>
+                        <option value="13:00">1:00 PM</option>
+                        <option value="15:00">3:00 PM</option>
+                        <option value="17:00">5:00 PM</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <fieldset class="field-group">
+                    <legend>Appointment location</legend>
+                    <div class="toggle-grid">
+                      <button
+                        type="button"
+                        class="toggle-btn is-selected"
+                        data-location="Studio"
+                        aria-pressed="true"
+                      >
+                        Studio
+                      </button>
+                      <button
+                        type="button"
+                        class="toggle-btn"
+                        data-location="Home Service"
+                        aria-pressed="false"
+                      >
+                        Home Service
+                      </button>
+                    </div>
+                    <p id="travelNote" class="travel-note" hidden>
+                      Travel fee depends on your Lagos neighborhood and is confirmed on WhatsApp.
+                    </p>
+                  </fieldset>
+
+                  <p id="formError" role="alert" class="form-error" hidden></p>
+
+                  <button type="submit" class="btn btn-primary btn-full">
+                    Request Appointment
+                  </button>
+                </form>
+
+                <div id="bookingConfirmation" class="confirmation-panel" hidden>
+                  <div class="confirmation-head">
+                    <svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="M9 12l2 2 4-4" />
+                    </svg>
+                    <div>
+                      <h3 class="form-title">Booking request ready</h3>
+                      <p class="confirmation-copy">
+                        This mockup saves your request locally. Tap below to send the
+                        pre-filled message on WhatsApp to confirm your slot.
+                      </p>
+                    </div>
+                  </div>
+
+                  <dl id="confirmationSummary" class="summary-list"></dl>
+
+                  <div class="confirmation-actions">
+                    <a
+                      id="confirmWhatsAppBtn"
+                      href="https://wa.me/2348000000000"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn btn-primary btn-lg flex-1"
+                    >
+                      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                      </svg>
+                      <span>Send via WhatsApp</span>
+                    </a>
+                    <button type="button" id="editRequestBtn" class="btn btn-secondary btn-lg">
+                      Edit Request
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <a href="#top" class="footer-brand">Joy Signature</a>
+          <p class="footer-meta">
+            Lagos, Nigeria
+            <span aria-hidden="true" class="sep">·</span>
+            Studio &amp; travel appointments
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a href="https://www.instagram.com/joy_signature1/" target="_blank" rel="noopener noreferrer">
+            Instagram (@joy_signature1)
+          </a>
+          <a href="https://wa.me/2348000000000" target="_blank" rel="noopener noreferrer">
+            WhatsApp
+          </a>
+          <a href="tel:+2348000000000">Call</a>
+          <span class="footer-copy">© <span id="currentYear">2026</span></span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div
+      id="lightbox"
+      class="lightbox-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Portfolio preview"
+      hidden
+    >
+      <div class="lightbox-dialog" role="document">
+        <div class="lightbox-header">
+          <p id="lightboxMeta" class="lightbox-meta tabular-nums"></p>
+          <button
+            type="button"
+            id="lightboxClose"
+            class="lightbox-close"
+            aria-label="Close gallery preview"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="lightbox-media-wrap">
+          <picture id="lightboxPicture" class="lightbox-picture">
+            <source id="lightboxSourceWebp" srcset="" type="image/webp" />
+            <img id="lightboxImg" src="" alt="" class="lightbox-img" referrerpolicy="no-referrer" />
+          </picture>
+
+          <button
+            type="button"
+            id="lightboxPrev"
+            class="lightbox-nav lightbox-prev"
+            aria-label="Previous image"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="lightboxNext"
+            class="lightbox-nav lightbox-next"
+            aria-label="Next image"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="lightbox-footer">
+          <div>
+            <h3 id="lightboxTitle" class="lightbox-title"></h3>
+            <p id="lightboxCaption" class="lightbox-caption"></p>
+          </div>
+          <button type="button" id="lightboxBookBtn" class="btn btn-primary btn-lg shrink-0">
+            Book This Look
+          </button>
+        </div>
+      </div>
+    </div>
   </body>
 </html>
-
